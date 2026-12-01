@@ -3,3 +3,10 @@ bin/
 .gradle/
 build/
 data/
+# Generated files
+chromedriver.log
+filtered_logs.json
+assesment_result.json
+.gradle/
+build/
+bin/

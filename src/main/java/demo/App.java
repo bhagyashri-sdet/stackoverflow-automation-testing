@@ -1,26 +1,41 @@
+
 package demo;
+
 import java.net.MalformedURLException;
 
-
 public class App {
+
     public void getGreeting() throws InterruptedException, MalformedURLException {
-        
-        // This is to remove unnecessary warnings from your console
-        System.setProperty("java.util.logging.config.file", "logging.properties");
-        
-        TestCases tests = new TestCases(); // Initialize your test class
 
-        //TODO: call your test case functions one after other here
+        System.setProperty(
+            "java.util.logging.config.file",
+            "logging.properties"
+        );
 
-        tests.testCase01();
+        TestCases tests = new TestCases();
 
-        //END Tests
+        try {
+            // TC01 - Verify Stack Overflow Homepage URL
+            tests.testCase01();
 
+            // TC02 - Search Python List Comprehension
+            tests.testCase02();
 
-        tests.endTest(); // End your test by clearning connections and closing browser
+            // TC03 - Verify JavaScript Tag Filtering
+            tests.testCase03();
+
+            // TC04 - Verify Sorting by Score
+            tests.testCase04();
+
+        } finally {
+            // Close browser after test execution
+            tests.endTest();
+        }
     }
 
-    public static void main(String[] args) throws InterruptedException, MalformedURLException {
+    public static void main(String[] args)
+            throws InterruptedException, MalformedURLException {
+
         new App().getGreeting();
     }
 }
